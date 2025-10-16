@@ -9,19 +9,16 @@
 <body>
     <div class="container">
         <header>
-            <div class="header-content">
-                <section class="header-image">
-
-                </section>
-            <h1>🐾 Pet Shop Amigo Fiel</h1>
-           </div>
-            <p class="subtitle">Cadastre seu pet e agende nossos serviços</p>
+            <img class="header-image" src="./logo.png" alt="Pet Shop">
+            <h1>Pet Shop</h1>
+            <p class="subtitle">Petternidade é onde a familia começa. Aqui, pai de pet encontra tudo!</p>
+            <h2> cadastre seu pet Aqui &#8595;</h2>
         </header>
 
         <main>
             <form class="pet-form">
                 <section class="form-section">
-                    <h2>Dados do Tutor</h2>
+                    <h2>Dados do papai ou da mamãe do pet</h2>
                     
                     <div class="form-group">
                         <label for="nome-tutor">Nome Completo</label>
@@ -77,10 +74,9 @@
                     </div>
                 </section>
 
-                <section class="form-section">
-                    <h2>Serviços Desejados</h2>
-                    
+                <section class="form-section" id="servicos-desejados">
                     <div class="form-group checkbox-group">
+                        <h2>Serviços Desejados</h2>
                         <label>
                             <input type="checkbox" name="servico" value="banho">
                             Banho
@@ -96,13 +92,13 @@
                         <label>
                             <input type="checkbox" name="servico" value="vacinacao">
                             Vacinação
-                        </label>
+                        </label>    
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" name="observacoes" rows="4" placeholder="Alguma informação adicional sobre seu pet?"></textarea>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="observacoes">Observações</label>
-                        <textarea id="observacoes" name="observacoes" rows="4" placeholder="Alguma informação adicional sobre seu pet?"></textarea>
-                    </div>
+                    <img class="form-image" src="./img.png" alt="Pet Shop">
                 </section>
 
                 <div class="form-actions">
@@ -113,7 +109,7 @@
         </main>
 
         <footer>
-            <p>&copy; 2025 Pet Shop Amigo Fiel - Todos os direitos reservados</p>
+            <p>&copy; 2025 Pet Shop It's a Pet - Todos os direitos reservados</p>
         </footer>
     </div>
 </body>

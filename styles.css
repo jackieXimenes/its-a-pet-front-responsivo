@@ -7,7 +7,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #F2D0A9;
+    background-color: #f5f5f5;
     line-height: 1.6;
     color: #333;
 }
@@ -15,27 +15,41 @@ body {
 .container {
     max-width: 800px;
     margin: 0 auto;
-    background-color: #99C1B9;
+    background-color: #ffb6c1;
     min-height: 100vh;
 }
 
 /* Header */
 header {
-    background-color: #235789;
+    background-color: #72c8d2;
     color: white;
     text-align: center;
     padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-image{
+    width: 250px;
+    height: 185px;
 }
 
 header h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
+    margin-top: -8px;
 }
 
 .subtitle {
     font-size: 1.1rem;
     opacity: 0.9;
-    background-color: tomato;
+    background-color: #f5f5f5;
+    color:#72c8d2;
+    border-radius: 30px;
+    width: 300px;
+    margin-bottom: 20px;
+    padding: 20px;
 }
 
 /* Main */
@@ -54,14 +68,32 @@ main {
     border: 1px solid #ddd;
     padding: 1.5rem;
     border-radius: 8px;
-    background-color: #99C1B9;
+    background-color: #ffb6c1;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15),
+                0px 4px 10px rgba(0, 0, 0, 0.05);
+}
+#servicos-desejados{
+    display: flex; 
+    flex-direction: row;
+    gap: 1.5rem; 
+    align-items: space-between; 
+}
+.form-content-wrapper {
+    flex-grow: 1; 
+    min-width: 50%;
 }
 
-.form-section h2 {
-    color: #4C191B;
-    margin-bottom: 1.5rem;
+.form-image {
+    width: 250px;
+    height: 350px;
+}
+
+.form-section h2, h2 {
+    color: white;
+    font-size: 300px;
+    font-weight: 900;
+    margin-bottom: 10px;
     font-size: 1.5rem;
-    border-bottom: 1px solid #4C191B;
     padding-bottom: 0.5rem;
 }
 
@@ -73,7 +105,7 @@ main {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: bold;
-    color: #555;
+    color: #f5f5f5;
 }
 
 .form-group input,
@@ -82,9 +114,19 @@ main {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid #ccc;
-    border-radius: 4px;
+    background-color: #f5f5f5;
+    border-radius: 20px;
     font-size: 1rem;
     font-family: inherit;
+}
+
+#observacoes::placeholder, #raca::placeholder, #telefone::placeholder, label, option {
+    color: black; 
+    opacity: 0.6; 
+}
+#especie option {
+    color: black; 
+    opacity: 0.6; 
 }
 
 .form-group input:focus,
@@ -136,34 +178,40 @@ main {
     padding: 1rem 2rem;
     font-size: 1rem;
     border: none;
-    border-radius: 4px;
+    border-radius: 30px;
     cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .btn-primary {
-    background-color: tomato;
-    color: white;
+    background-color: #f5f5f5;
+    color: #72c8d2;
 }
 
 .btn-primary:hover {
-    background-color: black;
+    background-color: #72c8d2;
+    color: #f5f5f5;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
 }
 
 .btn-secondary {
-    background-color: #757575;
-    color: white;
+    background-color: #f5f5f5;
+    color: #ffb6c1;
 }
 
 .btn-secondary:hover {
-    background-color: #616161;
+    background-color: #ffb6c1;
+    color: #f5f5f5;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Footer */
 footer {
-    background-color: #333;
-    color: white;
+    background-color: #f5f5f5;
+    color: black;
     text-align: center;
     padding: 1.5rem;
     margin-top: 2rem;
@@ -173,14 +221,6 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.header-image {
-    background-image: url('./dog3d.png');
-    background-size: cover;
-    min-height: 40vh;
-    background-position: center;
-    width: 600px;
 }
 
 /* Responsividade */
@@ -193,15 +233,13 @@ footer {
         background-position: center;
         width: 300px;
     }
-}
-
-@media (max-width: 425px) {
-    .header-image {
-        background-image: url('./dog.png');
-        background-size: cover;
-        min-height: 25vh;
-        background-position: center;
-        width: 300px;
+    #servicos-desejados{
+        display: inline;
+    }
+    .form-image {
+        width: 250px;
+        height: 350px;
+        margin-top: -60px;
     }
 }
 
@@ -220,7 +258,14 @@ footer {
         border: 1px solid #ddd;
         padding: 1.5rem;
         border-radius: 8px;
-        background-color: #815032;
+    }
+    #servicos-desejados{
+        display: inline;
+    }
+    .form-image {
+        width: 250px;
+        height: 350px;
+        margin-top: -130px;
     }
 }
 
