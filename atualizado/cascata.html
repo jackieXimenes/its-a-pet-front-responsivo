@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo de Cascata com Dados Estáticos</title>
+    
+    <style>
+        /*
+        ====================================================
+        1. CSS: ESTILOS ESSENCIAIS PARA O EFEITO CASCATA
+        ====================================================
+        */
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px; }
+        .exemplo-container { max-width: 600px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        .toggle-btn { display: block; width: 100%; padding: 10px; margin-top: 15px; background-color: #72c8d2; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; transition: background-color 0.3s; }
+        .toggle-btn:hover { background-color: #5aa1aa; }
+
+        /* O EFEITO CASCATA */
+        .conteudo-oculto {
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.7s ease-in-out, padding 0.7s ease-in-out; 
+            padding: 0 15px;
+        }
+
+        .conteudo-visivel {
+            max-height: 1500px; /* Suficiente para caber todas as 3 tabelas */
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        /* ESTILOS DE TABELA (ADAPTADOS DO SEU CSS) */
+        .tabela {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            border: 1px solid #ffb6c1; 
+        }
+        .tabela tr {
+            border-bottom: 1px solid rgba(114, 200, 210, 0.4); 
+        }
+        .tabela tr:last-child {
+            border-bottom: none; 
+        }
+        .tabela td {
+            padding: 12px 15px;
+            background-color: white;
+            font-size: 14px;
+        }
+        .ConfirmarDadosTextoTitulo {
+            color: #72c8d2; 
+            font-weight: 700; 
+            width: 40%; 
+        }
+        .ConfirmarDadosTexto {
+            color: #496f8a;
+            font-weight: 500;
+        }
+        .ConfirmarDadosTextoTitulo.section-title {
+            font-size: 16px;
+            color: #ffb6c1;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="exemplo-container">
+        <h2>Confirmação de Dados Prontos</h2>
+        
+        <p>Abaixo está o botão que, ao ser clicado, revelará os dados do cadastro com o efeito de cascata.</p>
+
+        <button id="btnToggle" class="toggle-btn">
+            Confirme aqui seus dados
+        </button>
+        
+        <div id="tabelaContainer" class="conteudo-oculto">
+            </div>
+    </div>
+
+    <script>
+        /*
+        ====================================================
+        2. DADOS ESTÁTICOS (SIMULANDO FORMULÁRIO PREENCHIDO)
+        ====================================================
+        */
+        const DADOS_SIMULADOS = {
+            tutor: {
+                nome: "Maria Oliveira",
+                email: "maria.olivera@petshop.com",
+                telefone: "(11) 98765-4321"
+            },
+            pet: {
+                nome: "Pingo",
+                idade: "5",
+                raca: "Beagle",
+                peso: "14.2",
+                especie: "Cachorro"
+            },
+            servicos: {
+                selecionados: ["Banho", "Tosa", "Vacinação"],
+                observacao: "Tem medo de secador, favor usar toalhas."
+            }
+        };
+
+        const btnToggle = document.getElementById('btnToggle');
+        const tabelaContainer = document.getElementById('tabelaContainer');
+
+        /*
+        ====================================================
+        3. GERAÇÃO DAS TABELAS COM DADOS ESTÁTICOS
+        ====================================================
+        */
+        function gerarTabelasDeConfirmacaoEstaticas() {
+            tabelaContainer.innerHTML = ''; 
+            
+            const tutor = DADOS_SIMULADOS.tutor;
+            const pet = DADOS_SIMULADOS.pet;
+            const servicos = DADOS_SIMULADOS.servicos;
+            
+            // Tabela 1: Tutor
+            tabelaContainer.innerHTML += `
+            <table class="tabela">
+            <thead><tr><td colspan="2"><p class="ConfirmarDadosTextoTitulo section-title">DADOS DO TUTOR</p></td></tr></thead>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Nome do tutor: </p></th>
+                <td class="ConfirmarDadosTexto">${tutor.nome}</td>
+            </tr>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> E-mail do tutor:</p></th>
+                <td class="ConfirmarDadosTexto">${tutor.email}</td>
+            </tr>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Telefone do tutor: </p></th>
+                <td class="ConfirmarDadosTexto">${tutor.telefone}</td>
+            </tr> 
+            </table>`; 
+
+            // Tabela 2: Pet
+            tabelaContainer.innerHTML += `
+            <table class="tabela">
+            <thead><tr><td colspan="2"><p class="ConfirmarDadosTextoTitulo section-title">DADOS DO PET</p></td></tr></thead>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Nome do pet:</p></th>
+                <td class="ConfirmarDadosTexto">${pet.nome}</td>
+            </tr>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Idade do pet:</p></th>
+                <td class="ConfirmarDadosTexto">${pet.idade} anos</td>
+            </tr>
+            <tr> 
+                <td><p class="ConfirmarDadosTextoTitulo"> Raça do pet:</p></th>
+                <td class="ConfirmarDadosTexto">${pet.raca}</td>
+            </tr> 
+            <tr> 
+                <td><p class="ConfirmarDadosTextoTitulo"> Peso do pet:</p></th>
+                <td class="ConfirmarDadosTexto">${pet.peso} kg</td>
+            </tr>
+            <tr> 
+                <td><p class="ConfirmarDadosTextoTitulo"> Espécie do pet:</p></th>
+                <td class="ConfirmarDadosTexto">${pet.especie}</td>
+            </tr>
+            </table>`; 
+
+            // Tabela 3: Serviços
+            const servicosExibicao = servicos.selecionados.join(', ') || 'Nenhum serviço selecionado';
+
+            tabelaContainer.innerHTML += `
+            <table class="tabela">
+            <thead><tr><td colspan="2"><p class="ConfirmarDadosTextoTitulo section-title">SERVIÇOS</p></td></tr></thead>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Serviços desejados: </p></th>
+                <td class="ConfirmarDadosTexto">${servicosExibicao}</td>
+            </tr>
+            <tr>
+                <td><p class="ConfirmarDadosTextoTitulo"> Observações:</p></th>
+                <td class="ConfirmarDadosTexto">${servicos.observacao || 'Nenhuma observação.'}</td>
+            </tr>
+            </table>`;
+        }
+
+
+        /*
+        ====================================================
+        4. LÓGICA DO TOGGLE (EFEITO CASCATA)
+        ====================================================
+        */
+        btnToggle.addEventListener('click', function() {
+            // Se o container estiver vazio, gera os dados (só na primeira vez)
+            if (tabelaContainer.children.length === 0) {
+                gerarTabelasDeConfirmacaoEstaticas();
+            }
+            
+            // Alterna a classe 'conteudo-visivel'
+            tabelaContainer.classList.toggle('conteudo-visivel');
+            
+            // Altera o texto do botão
+            if (tabelaContainer.classList.contains('conteudo-visivel')) {
+                btnToggle.innerHTML = "Ocultar Dados";
+            } else {
+                btnToggle.innerHTML = "Confirme aqui seus dados";
+            }
+        });
+    </script>
+</body>
+</html>

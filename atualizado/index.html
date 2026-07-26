@@ -21,19 +21,20 @@
             <h2> cadastre seu pet Aqui &#8595;</h2>
         </header>
 
-        <main>
+        <main id="main">
             <form class="pet-form" id="pet-form">
+                <button type="button" onclick="sorteio()">popUp</button>
                 <section class="form-section" id="section1">
                     <h2>Dados do papai ou da mamãe do pet</h2>
                     
                     <div class="form-group">
                         <label for="nome-tutor">Nome Completo</label>
-                        <input type="text" id="nome-tutor" name="nome-tutor" required>
+                        <input type="text" id="nomeTutor" name="nome-tutor" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email"name="email"  id="email"  required>
                     </div>
 
                     <div class="form-group">
@@ -47,14 +48,14 @@
                     
                     <div class="form-group">
                         <label for="nome-pet">Nome do Pet</label>
-                        <input type="text" id="nome-pet" name="nome-pet" required>
+                        <input type="text" id="nomePet" name="nome-pet" required>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="especie">Espécie</label>
                             <select id="especie" name="especie">
-                                <option value="">Selecione...</option>
+                                <option value="selecione">Selecione...</option>
                                 <option value="cachorro">Cachorro</option>
                                 <option value="gato">Gato</option>
                                 <option value="passaro">Pássaro</option>
@@ -101,7 +102,7 @@
                                 Vacinação
                             </label>    
                         </div>
-                    <img class="form-image" src="./img.png" alt="Pet Shop">
+                    <img id="imgEspecie" src="" alt="Espécie do Pet">
                     </div>
                     <div class="form-group">
                         <label for="observacoes">Observações</label>
@@ -109,16 +110,19 @@
                     </div>
                 </section>
 
+                <p id="progressText"> Começamos bem! continue com o cadastro do seu pet. </p>
                 <div class="progress-container" id="progressContainer">
                     <div class="progress-bar" id="progressBar"></div>
                 </div>
-                <p id="progressText"> Começamos bem! continue com o cadastro do seu pet. </p>
+            
+                <p id="confirmarDadosTitulo">  </p>
+                <p id="confirmarDadosTexto">  </p>
 
                 <div class="form-actions">
-                    <button class="sumir" id="btnVoltar">Voltar</button>
-                    <button class="btn-primary" id="btnContinuar">Continuar</button>
-                    <button type="reset" class="sumir" class="btn-secondary" id="btnLimpar">Limpar Formulário</button>
-                    <button type="submit" class="sumir" class="btn-primary" id="btnCadastrar">Cadastrar Pet</button>
+                    <button type="button" class="sumir" id="btnVoltar">Voltar</button>
+                    <button type="button" class="btn-primary" id="btnContinuar">Continuar</button>
+                    <button type="button" class="sumir" class="btn-secondary" id="btnLimpar">Limpar Formulário</button>
+                    <button type="button" class="sumir" class="btn-primary" id="btnCadastrar">Cadastrar Pet</button>
                 </div>
             </form>
         </main>
@@ -127,6 +131,7 @@
             <p>&copy; 2025 Pet Shop It's a Pet - Todos os direitos reservados</p>
         </footer>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

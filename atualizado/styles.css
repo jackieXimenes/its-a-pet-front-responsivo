@@ -94,8 +94,17 @@ main {
     min-width: 50%;
 }
 
-.form-image {
+.imgEspecieCachorro {
     width: 250px;
+    height: 350px;
+}
+.imgEspecieGato, .imgEspecieCoelho, .imgEspecieVarios {
+    width: 320px;
+    height: 350px;
+    margin-left: 15px;
+}
+.imgEspeciePassaro {
+    width: 300px;
     height: 350px;
 }
 
@@ -287,17 +296,178 @@ box-shadow: 2px 4px 8px #2b6268;
     font-weight: 600;
     line-height: 15px;
 }
+/* Tabela de Confirmação Aprimorada */
+#tabelaSessaoUm{
+margin-top: -10px;
+}
+.tabela {
+    border: none; /* Remove a borda existente */
+    margin: 5px auto; /* Centraliza e adiciona margem superior */
+    border-collapse: collapse;
+    width: 90%; /* Deixa a tabela um pouco menor que 100% para parecer mais 'solta' */
+    text-align: left;
+    background-color: white; 
+    border-radius: 10px; /* Cantos arredondados */
+    overflow: hidden; /* Importante para o border-radius funcionar */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Sombra suave */
+}
+
+.tabela tr {
+    /* Linha divisória suave */
+    border-bottom: 1px solid rgba(114, 200, 210, 0.4); 
+}
+
+.tabela tr:last-child {
+    border-bottom: none; /* Remove a borda da última linha */
+}
+
+td {
+    padding: 12px 20px; /* Mais espaço interno */
+    background-color: white;
+    /* Remover 'border: 2px solid rgb(255, 255, 255);' da definição anterior de td */
+}
+
+/* Títulos (Nome do tutor, Nome do pet, etc.) */
+.ConfirmarDadosTextoTitulo {
+    color: #72c8d2; /* Usa a cor ciano do tema */
+    font-size: 18px; 
+    font-weight: 700; /* Mais destaque */
+    padding: 0; /* Remove padding desnecessário */
+    width: 40%; /* Dedica um espaço fixo para o título */
+}
+.ConfirmarDadosTextoTituloDeVerdade{
+    color: white; 
+    font-size: 30px; 
+    font-weight: 700; 
+    padding: 0;
+    width: 85%; 
+    margin: auto;
+    text-align: center;
+}
+
+/* Valores (As respostas do formulário) */
+.ConfirmarDadosTexto {
+    color: #496f8a; /* Cor escura padrão para o conteúdo */
+    font-size: 12px; 
+    font-weight: 500; 
+    padding: 0; /* Remove padding desnecessário */
+}
+
+/* Ajuste nos br que você inseriu no HTML gerado pelo JS (não é o ideal, mas ajusta o layout) */
+.ConfirmarDadosTexto, .ConfirmarDadosTextoTitulo {
+    line-height: 1.4; /* Melhora a leitura */
+}
+
+/* sorteio */
+#divSorteio{
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    justify-content: center;
+    width: 500px;
+    height: 500px;
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    position: relative;
+}
+.imgSorteio{
+    width: 100px;
+    height: 100px;
+}
+#tituloSorteio{
+   color: #ffb6c1;
+   background-color: #ffffff;
+   border-radius: 30px;
+   border-width: 1px;
+   border-style: solid;
+   width: 90%;
+   align-items: center;
+   justify-content: center;
+   text-align: center;
+   font-weight: 900;
+   line-height: 25px;
+   font-size: 25px;
+   padding: 5px;
+   margin-top: 30px;
+}
+#iconeFechar{
+    color: #ffb6c1;
+    background-color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 8px;
+    border: 1px solid white;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+.textoSorteio{
+    color:#333;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* pergunta final */
+#tituloPerguntaConfirmar{
+    color: #ffffff;
+    font-size: 14px ;
+    margin: auto;
+    font-weight: 600;
+    line-height: 15px;
+}
+.perguntaNegar, .perguntaConfirmar{
+    padding: 8px;
+    font-size: 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
+    color: #72c8d2;
+}
 
 /* Responsividade */
 
 @media (max-width: 425px) {
     #servicos-desejados{
-        display: inline;
+        display: flex; 
+        flex-direction: column;
+        align-items: center; 
     }
-    .form-image {
+    .imgEspecieCachorro {
         width: 250px;
         height: 350px;
-        margin-top: -60px;
+        margin:auto;
+        margin-top: -40px;
+    }
+    .imgEspecieGato, .imgEspecieCoelho{
+        width: 320px;
+        height: 350px;
+        margin-top: -40px;
+        margin-bottom: -10px;
+        margin:auto;
+    }
+    .imgEspeciePassaro {
+        width: 300px;
+        height: 350px;
+        margin-top: -40px;
+        margin-bottom: -10px;
+        margin:auto;
+    }
+    .imgEspecieVarios {
+        width: 300px;
+        height: 320px;
+        margin-top: -40px;
+        margin-bottom: -20px;
+        margin:auto;
     }
     .subtitle {
         font-size: 1.1rem;
@@ -308,6 +478,7 @@ box-shadow: 2px 4px 8px #2b6268;
         width: 300px;
         margin-bottom: 20px;
         padding: 20px;
+        z-index: 2;
     }
 }
 
@@ -322,6 +493,11 @@ box-shadow: 2px 4px 8px #2b6268;
         margin-bottom: 20px;
         padding: 20px;
     }
+    #servicos-desejados{
+        display: flex; 
+        flex-direction: column;
+        align-items: center; 
+    }
 }
 
 @media (max-width: 768px) {
@@ -331,9 +507,11 @@ box-shadow: 2px 4px 8px #2b6268;
         border-radius: 8px;
     }
     #servicos-desejados{
-        display: inline;
+        display: flex; 
+        flex-direction: column;
+        align-items: center; 
     }
-    .form-image {
+    .imgEspecieCachorro {
         width: 250px;
         height: 350px;
         margin-top: -130px;
@@ -384,6 +562,11 @@ box-shadow: 2px 4px 8px #2b6268;
 
     .btn {
         width: 100%;
+    }
+    #servicos-desejados{
+        display: flex; 
+        flex-direction: column;
+        align-items: center; 
     }
 }
 
